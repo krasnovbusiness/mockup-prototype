@@ -499,8 +499,7 @@
   /* ---------- Карточка с тезисами ---------- */
 
   .notes {
-    background: var(--container);
-    border: 1px solid var(--line-soft);
+    background: #121215;
     border-radius: 28px;
     padding: clamp(24px, 3vw, 34px);
   }
@@ -591,6 +590,297 @@
     max-width: 60ch;
   }
 
+  /* ---------- Мокап Safari (десктоп) ---------- */
+
+  .layout.wide { grid-template-columns: 1fr; }
+
+  .safari {
+    width: 100%;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #121215;
+    box-shadow:
+      0 30px 70px rgba(0, 0, 0, 0.55),
+      0 4px 14px rgba(0, 0, 0, 0.4);
+  }
+
+  .safari-bar {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 11px 16px;
+    background: #1a1a1f;
+    border-bottom: 1px solid #232329;
+  }
+
+  .traffic { display: flex; gap: 8px; flex: none; }
+  .traffic i { width: 12px; height: 12px; border-radius: 50%; }
+  .traffic i:nth-child(1) { background: #ff5f57; }
+  .traffic i:nth-child(2) { background: #febc2e; }
+  .traffic i:nth-child(3) { background: #28c840; }
+
+  .safari-nav, .safari-side {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    color: var(--faint);
+    flex: none;
+  }
+  .safari-nav svg, .safari-side svg { width: 15px; height: 15px; display: block; }
+
+  .safari-address {
+    flex: 1;
+    max-width: 440px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    background: #121215;
+    border-radius: 8px;
+    padding: 7px 12px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .safari-address svg { width: 11px; height: 11px; color: var(--faint); flex: none; }
+
+  /* ---------- Админка трекера ---------- */
+
+  .admin {
+    display: flex;
+    background: #0e0e11;
+    font-size: 13px;
+  }
+
+  .admin-side {
+    width: 218px;
+    flex: none;
+    background: #121215;
+    border-right: 1px solid #1d1d23;
+    padding: 18px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .admin-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    font-weight: 650;
+    padding: 4px 10px 18px;
+  }
+  .admin-logo i {
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    background: var(--accent);
+    color: #fff;
+    font-style: normal;
+    font-size: 13px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .admin-nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 10px;
+    border-radius: 9px;
+    color: var(--muted);
+  }
+  .admin-nav-item svg { width: 15px; height: 15px; flex: none; }
+  .admin-nav-item.on {
+    background: var(--accent-dim);
+    color: var(--text);
+  }
+  .admin-nav-item.on svg { color: var(--accent); }
+
+  .admin-user {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    border-top: 1px solid #1d1d23;
+  }
+  .admin-user b { display: block; font-size: 12.5px; font-weight: 600; }
+  .admin-user span { font-size: 11px; color: var(--faint); }
+
+  .avatar {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #26262c;
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+  }
+
+  .admin-main {
+    flex: 1;
+    min-width: 0;
+    padding: 22px 24px 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .admin-head { display: flex; align-items: center; gap: 12px; }
+  .admin-head h4 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+  }
+
+  .admin-search {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 220px;
+    background: #16161a;
+    border: 1px solid #232329;
+    border-radius: 9px;
+    padding: 8px 12px;
+    font-size: 12px;
+    color: var(--faint);
+  }
+  .admin-search svg { width: 13px; height: 13px; flex: none; }
+
+  .admin-btn {
+    background: var(--accent);
+    color: #fff;
+    border-radius: 9px;
+    padding: 9px 14px;
+    font-size: 12.5px;
+    font-weight: 600;
+    flex: none;
+  }
+
+  .admin-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+  }
+
+  .stat-card { background: #16161a; border-radius: 12px; padding: 14px 16px; }
+  .stat-card span { display: block; font-size: 11px; color: var(--faint); margin-bottom: 6px; }
+  .stat-card b {
+    font-size: 20px;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+  .stat-card small { margin-left: 7px; font-size: 11px; color: #58b96b; }
+  .stat-card small.down { color: var(--accent); }
+
+  .admin-table { background: #16161a; border-radius: 14px; overflow-x: auto; }
+  .admin-table table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  .admin-table th {
+    text-align: left;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--faint);
+    padding: 12px 16px;
+    border-bottom: 1px solid #22222a;
+    white-space: nowrap;
+  }
+  .admin-table td {
+    padding: 11px 16px;
+    border-bottom: 1px solid #1c1c22;
+    color: var(--muted);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .admin-table tr:last-child td { border-bottom: none; }
+
+  .user-cell { display: flex; align-items: center; gap: 10px; color: var(--text); font-weight: 550; }
+  .user-cell .avatar { width: 26px; height: 26px; font-size: 9px; }
+
+  .status {
+    display: inline-block;
+    font-size: 10.5px;
+    font-weight: 600;
+    border-radius: 999px;
+    padding: 3px 9px;
+  }
+  .status.ok { color: #58b96b; background: rgba(88, 185, 107, 0.12); }
+  .status.idle { color: var(--faint); background: #22222a; }
+  .status.risk { color: var(--accent); background: var(--accent-dim); }
+
+  /* ---------- Блок-схема ---------- */
+
+  .flow-scroll { overflow-x: auto; margin-top: 10px; }
+
+  .flow-svg {
+    display: block;
+    width: 100%;
+    min-width: 940px;
+    height: auto;
+  }
+
+  .flow-svg .node rect {
+    fill: #1a1a1f;
+    stroke: #26262c;
+    stroke-width: 1;
+  }
+
+  .flow-svg .node.cond rect {
+    stroke: var(--accent);
+    stroke-dasharray: 5 4;
+  }
+
+  .flow-svg .node.ai rect {
+    stroke: var(--accent);
+    fill: #1f1512;
+  }
+
+  .flow-svg .node.ai .n-title { fill: var(--accent); }
+
+  .flow-svg .n-title {
+    fill: var(--text);
+    font-size: 13px;
+    font-weight: 550;
+    text-anchor: middle;
+  }
+
+  .flow-svg .n-sub {
+    fill: var(--faint);
+    font-size: 10.5px;
+    text-anchor: middle;
+  }
+
+  .flow-svg .edge {
+    fill: none;
+    stroke: #3a3a42;
+    stroke-width: 1.5;
+  }
+
+  .flow-svg .edge.hot {
+    stroke: var(--accent);
+    stroke-width: 2;
+  }
+
+  .flow-svg .edge-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.05em;
+    fill: var(--faint);
+  }
+
   /* ---------- Появление ---------- */
 
   @media (prefers-reduced-motion: no-preference) {
@@ -616,6 +906,10 @@
     .btn-vol-dn { top: 205px; height: 40px; }
     .btn-power  { top: 172px; height: 62px; }
     .btn-camera { top: 368px; height: 28px; }
+    .admin-side { display: none; }
+    .admin-stats { grid-template-columns: repeat(2, 1fr); }
+    .safari-address { max-width: none; }
+    .safari-nav, .safari-side { display: none; }
   }
 </style>
 </head>
@@ -848,6 +1142,262 @@
       </ol>
 
       <p class="notes-foot">Тексты тезисов — черновик, уточним вместе с клиентом. Вёрстка экрана в мокапе — статичная, для презентации.</p>
+    </aside>
+  </section>
+
+  <section class="layout wide">
+    <div class="safari">
+      <div class="safari-bar">
+        <span class="traffic"><i></i><i></i><i></i></span>
+        <span class="safari-nav">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+        </span>
+        <span class="safari-address">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>
+          tracker.app/admin
+        </span>
+        <span class="safari-side">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4"/><path d="M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="6" width="16" height="13" rx="2.5"/><path d="M4 10h16"/></svg>
+        </span>
+      </div>
+
+      <div class="admin">
+        <div class="admin-side">
+          <div class="admin-logo"><i>Т</i> Трекер</div>
+          <div class="admin-nav-item on">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.8"/></svg>
+            Дашборд
+          </div>
+          <div class="admin-nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c1.5-3.6 4-5.4 7-5.4s5.5 1.8 7 5.4"/></svg>
+            Пользователи
+          </div>
+          <div class="admin-nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.4l2.4 2.4 4.6-4.9"/></svg>
+            Привычки
+          </div>
+          <div class="admin-nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 20v-8M12 20V5M18 20v-5"/></svg>
+            Отчёты
+          </div>
+          <div class="admin-nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 17h16"/><circle cx="15" cy="7" r="2.4" fill="#0e0e11"/><circle cx="9" cy="17" r="2.4" fill="#0e0e11"/></svg>
+            Настройки
+          </div>
+          <div class="admin-user">
+            <span class="avatar">СК</span>
+            <span><b>Сергей</b><span>Администратор</span></span>
+          </div>
+        </div>
+
+        <div class="admin-main">
+          <div class="admin-head">
+            <h4>Пользователи</h4>
+            <span class="admin-search">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.8"/><path d="M15.2 15.2L20 20"/></svg>
+              Поиск по имени или email
+            </span>
+            <span class="admin-btn">+ Добавить</span>
+          </div>
+
+          <div class="admin-stats">
+            <div class="stat-card"><span>Активные пользователи</span><b>1 284</b><small>+4,2%</small></div>
+            <div class="stat-card"><span>Выполнение привычек</span><b>76%</b><small>+1,8%</small></div>
+            <div class="stat-card"><span>Новые за неделю</span><b>93</b><small>+12%</small></div>
+            <div class="stat-card"><span>Отток за месяц</span><b>2,1%</b><small class="down">+0,4%</small></div>
+          </div>
+
+          <div class="admin-table">
+            <table>
+              <thead>
+                <tr><th>Пользователь</th><th>Email</th><th>Привычки</th><th>Серия</th><th>Статус</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="user-cell"><span class="avatar">АС</span>Анна Соколова</span></td>
+                  <td>anna.s@mail.ru</td><td>7</td><td>21 день</td>
+                  <td><span class="status ok">Активна</span></td>
+                </tr>
+                <tr>
+                  <td><span class="user-cell"><span class="avatar">МО</span>Максим Орлов</span></td>
+                  <td>m.orlov@gmail.com</td><td>5</td><td>12 дней</td>
+                  <td><span class="status ok">Активен</span></td>
+                </tr>
+                <tr>
+                  <td><span class="user-cell"><span class="avatar">ИК</span>Ирина Ким</span></td>
+                  <td>irina.kim@ya.ru</td><td>8</td><td>34 дня</td>
+                  <td><span class="status ok">Активна</span></td>
+                </tr>
+                <tr>
+                  <td><span class="user-cell"><span class="avatar">ДВ</span>Дмитрий Волков</span></td>
+                  <td>d.volkov@mail.ru</td><td>3</td><td>0 дней</td>
+                  <td><span class="status idle">Спит</span></td>
+                </tr>
+                <tr>
+                  <td><span class="user-cell"><span class="avatar">ПГ</span>Павел Гусев</span></td>
+                  <td>pgusev@gmail.com</td><td>4</td><td>2 дня</td>
+                  <td><span class="status risk">Риск оттока</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <aside class="notes">
+      <div class="notes-head">
+        <div>
+          <p class="eyebrow">Экран 03</p>
+          <h2>Админ-панель — десктоп</h2>
+        </div>
+        <span class="pill">Черновик</span>
+      </div>
+      <p class="notes-lede">Веб-версия для команды сервиса: живёт на широком экране, показывает пользователей, метрики и состояние трекера.</p>
+
+      <ol class="theses">
+        <li>
+          <span class="num">01</span>
+          <h3>Задача экрана</h3>
+          <p>Ответить администратору на вопрос «как живёт сервис»: активность, динамика и проблемные пользователи — без выгрузок и таблиц вручную.</p>
+        </li>
+        <li>
+          <span class="num">02</span>
+          <h3>Ключевые метрики</h3>
+          <p>Четыре показателя сверху: активные пользователи, выполнение привычек, новые за неделю и отток. Рост — зелёным, тревожное — оранжевым.</p>
+        </li>
+        <li>
+          <span class="num">03</span>
+          <h3>Таблица пользователей</h3>
+          <p>Поиск, серии и статусы. Статус «Риск оттока» подсвечивается, чтобы менеджер успел вернуть пользователя до отписки.</p>
+        </li>
+        <li>
+          <span class="num">04</span>
+          <h3>Навигация разделов</h3>
+          <p>Слева постоянное меню: дашборд, пользователи, привычки, отчёты, настройки. Активный раздел подсвечен акцентом.</p>
+        </li>
+        <li>
+          <span class="num">05</span>
+          <h3>Переходы</h3>
+          <p>Клик по строке — карточка пользователя, «Добавить» — создание вручную, «Отчёты» — детальная аналитика по периодам.</p>
+        </li>
+      </ol>
+
+      <p class="notes-foot">Тексты тезисов — черновик, уточним вместе с клиентом. Вёрстка экрана в мокапе — статичная, для презентации.</p>
+    </aside>
+  </section>
+
+  <section class="layout wide">
+    <aside class="notes">
+      <div class="notes-head">
+        <div>
+          <p class="eyebrow">Схема 01</p>
+          <h2>Логика работы трекера</h2>
+        </div>
+        <span class="pill">Черновик</span>
+      </div>
+      <p class="notes-lede">Путь пользователя от запуска приложения до закрытого дня — оранжевым. Ниже — контур данных: аналитика, AI-агент и админ-панель.</p>
+
+      <div class="flow-scroll">
+        <svg class="flow-svg" viewBox="0 0 1160 500" role="img" aria-label="Блок-схема логики трекера">
+          <defs>
+            <marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+              <path d="M0 0L8 4L0 8z" fill="#4a4a52"/>
+            </marker>
+            <marker id="arrh" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+              <path d="M0 0L8 4L0 8z" fill="#ff402c"/>
+            </marker>
+          </defs>
+
+          <!-- Коннекторы -->
+          <path class="edge hot" d="M190 260 C215 260, 215 260, 236 260" marker-end="url(#arrh)"/>
+          <path class="edge hot" d="M400 260 C425 260, 425 260, 446 260" marker-end="url(#arrh)"/>
+          <path class="edge" d="M540 228 C540 195, 540 165, 540 128" marker-end="url(#arr)"/>
+          <path class="edge hot" d="M630 260 C660 260, 660 260, 686 260" marker-end="url(#arrh)"/>
+          <path class="edge" d="M630 92 C700 92, 770 140, 770 224" marker-end="url(#arr)"/>
+          <path class="edge hot" d="M850 260 C880 260, 880 260, 906 260" marker-end="url(#arrh)"/>
+          <path class="edge" d="M1005 228 C1005 195, 1005 165, 1005 128" marker-end="url(#arr)"/>
+          <path class="edge" d="M1005 292 C1005 330, 1005 358, 1005 392" marker-end="url(#arr)"/>
+          <path class="edge" d="M910 428 C830 428, 800 350, 800 296" marker-end="url(#arr)"/>
+          <path class="edge" d="M760 292 C760 345, 655 345, 655 392" marker-end="url(#arr)"/>
+          <path class="edge" d="M570 428 C540 428, 510 428, 484 428" marker-end="url(#arr)"/>
+          <path class="edge" d="M300 428 C275 428, 255 428, 234 428" marker-end="url(#arr)"/>
+          <path class="edge" d="M390 396 C390 325, 640 330, 716 292" marker-end="url(#arr)"/>
+
+          <!-- Подписи связей -->
+          <text class="edge-label" x="552" y="182">да</text>
+          <text class="edge-label" x="642" y="248">нет</text>
+          <text class="edge-label" x="1017" y="182">день закрыт</text>
+          <text class="edge-label" x="1017" y="352">остались привычки</text>
+          <text class="edge-label" x="898" y="450" text-anchor="end">возврат в приложение</text>
+          <text class="edge-label" x="772" y="352">события</text>
+          <text class="edge-label" x="497" y="418">данные</text>
+          <text class="edge-label" x="240" y="418">инсайты</text>
+          <text class="edge-label" x="408" y="334">советы</text>
+
+          <!-- Ноды -->
+          <g class="node">
+            <rect x="20" y="228" width="170" height="64" rx="14"/>
+            <text class="n-title" x="105" y="255">Открытие приложения</text>
+            <text class="n-sub" x="105" y="274">iOS · Android</text>
+          </g>
+          <g class="node">
+            <rect x="240" y="228" width="160" height="64" rx="14"/>
+            <text class="n-title" x="320" y="255">Авторизация</text>
+            <text class="n-sub" x="320" y="274">email · Apple · Google</text>
+          </g>
+          <g class="node cond">
+            <rect x="450" y="228" width="180" height="64" rx="14"/>
+            <text class="n-title" x="540" y="255">Новый пользователь?</text>
+            <text class="n-sub" x="540" y="274">условие</text>
+          </g>
+          <g class="node">
+            <rect x="450" y="60" width="180" height="64" rx="14"/>
+            <text class="n-title" x="540" y="87">Онбординг</text>
+            <text class="n-sub" x="540" y="106">выбор привычек и цели</text>
+          </g>
+          <g class="node">
+            <rect x="690" y="228" width="160" height="64" rx="14"/>
+            <text class="n-title" x="770" y="255">Дашборд</text>
+            <text class="n-sub" x="770" y="274">прогресс дня</text>
+          </g>
+          <g class="node">
+            <rect x="910" y="228" width="190" height="64" rx="14"/>
+            <text class="n-title" x="1005" y="255">Отметка привычки</text>
+            <text class="n-sub" x="1005" y="274">чек в один тап</text>
+          </g>
+          <g class="node">
+            <rect x="910" y="60" width="190" height="64" rx="14"/>
+            <text class="n-title" x="1005" y="87">Серия +1 · уровень</text>
+            <text class="n-sub" x="1005" y="106">геймификация</text>
+          </g>
+          <g class="node">
+            <rect x="910" y="396" width="190" height="64" rx="14"/>
+            <text class="n-title" x="1005" y="423">Пуш-напоминание</text>
+            <text class="n-sub" x="1005" y="442">вечером, если день открыт</text>
+          </g>
+          <g class="node">
+            <rect x="570" y="396" width="170" height="64" rx="14"/>
+            <text class="n-title" x="655" y="423">Аналитика</text>
+            <text class="n-sub" x="655" y="442">события использования</text>
+          </g>
+          <g class="node ai">
+            <rect x="300" y="396" width="180" height="64" rx="14"/>
+            <text class="n-title" x="390" y="423">✦ AI-агент</text>
+            <text class="n-sub" x="390" y="442">анализирует все данные</text>
+          </g>
+          <g class="node">
+            <rect x="60" y="396" width="170" height="64" rx="14"/>
+            <text class="n-title" x="145" y="423">Админ-панель</text>
+            <text class="n-sub" x="145" y="442">метрики и пользователи</text>
+          </g>
+        </svg>
+      </div>
+
+      <p class="notes-foot">Схема — черновик логики, детализируем вместе с клиентом: состояния, ошибки и интеграции добавим на следующем шаге.</p>
     </aside>
   </section>
 </div>

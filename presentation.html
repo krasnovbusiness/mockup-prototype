@@ -1,0 +1,771 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Прототипирование приложений — презентация</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #080809;
+    --slide: #121215;
+    --raise: #2b2b31;
+    --line: #35353d;
+    --line-soft: #2c2c33;
+    --text: #ecebf0;
+    --muted: #9a99a4;
+    --faint: #6b6a75;
+    --accent: #ff402c;
+    --accent-dim: rgba(255, 64, 44, 0.14);
+    --font-ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+    --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { background: var(--bg); }
+
+  body {
+    margin: 0;
+    font-family: var(--font-ui);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .app { display: flex; min-height: 100vh; }
+
+  .deck {
+    max-width: 1360px;
+    margin: 0 auto;
+    padding: 48px 32px 56px;
+    min-width: 0;
+    flex: 1;
+  }
+
+  /* ---------- Сайдбар с превью ---------- */
+
+  .sidebar {
+    flex: none;
+    width: 224px;
+    position: sticky;
+    top: 0;
+    align-self: flex-start;
+    height: 100vh;
+    height: 100dvh;
+    overflow-y: auto;
+    padding: 24px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    border-right: 1px solid var(--line-soft);
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .sidebar::-webkit-scrollbar { display: none; }
+
+  .thumb {
+    position: relative;
+    flex: none;
+    width: 100%;
+    aspect-ratio: 21 / 9;
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--slide);
+    border: 1.5px solid var(--line-soft);
+    cursor: pointer;
+    transition: border-color 0.2s;
+  }
+
+  .thumb:hover { border-color: var(--line); }
+  .thumb.on { border-color: var(--accent); }
+
+  .thumb:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .thumb-inner {
+    transform-origin: 0 0;
+    pointer-events: none;
+  }
+
+  .thumb-inner .slide { border-radius: 36px; }
+
+  .stage { overflow: hidden; }
+
+  .track {
+    display: flex;
+    gap: 36px;
+    transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .track { transition: none; }
+  }
+
+  /* ---------- Появление контента слайда ---------- */
+
+  @media (prefers-reduced-motion: no-preference) {
+    .slide.animate > :not(.slide-num):not(.cards):not(.compare):not(.split):not(.orbits),
+    .slide.animate .cards > *,
+    .slide.animate .compare > *,
+    .slide.animate .split > * {
+      animation: appear 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    }
+
+    .slide.animate > :nth-child(1) { animation-delay: 0.05s; }
+    .slide.animate > :nth-child(2) { animation-delay: 0.13s; }
+    .slide.animate > :nth-child(3) { animation-delay: 0.21s; }
+    .slide.animate > :nth-child(4) { animation-delay: 0.29s; }
+
+    .slide.animate .cards > :nth-child(1),
+    .slide.animate .compare > :nth-child(1),
+    .slide.animate .split > :nth-child(1) { animation-delay: 0.3s; }
+
+    .slide.animate .cards > :nth-child(2),
+    .slide.animate .compare > :nth-child(2),
+    .slide.animate .split > :nth-child(2) { animation-delay: 0.39s; }
+
+    .slide.animate .cards > :nth-child(3),
+    .slide.animate .compare > :nth-child(3) { animation-delay: 0.48s; }
+
+    .slide.animate .cards > :nth-child(4) { animation-delay: 0.57s; }
+
+    @keyframes appear {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: none; }
+    }
+  }
+
+  /* ---------- Пагинатор ---------- */
+
+  .controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    margin-top: 28px;
+  }
+
+  .nav-btn {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: var(--slide);
+    border: 1px solid var(--line-soft);
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: border-color 0.2s, color 0.2s, opacity 0.2s;
+  }
+
+  .nav-btn svg { width: 18px; height: 18px; }
+
+  .nav-btn:hover:not(:disabled) {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .nav-btn:disabled { opacity: 0.3; cursor: default; }
+
+  .nav-btn:focus-visible,
+  .dot:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .dots { display: flex; gap: 8px; }
+
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: var(--line);
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    transition: width 0.25s, background 0.25s;
+  }
+
+  .dot.on {
+    width: 26px;
+    background: var(--accent);
+  }
+
+  /* ---------- Слайд ---------- */
+
+  .slide {
+    flex: 0 0 100%;
+    position: relative;
+    isolation: isolate;
+    aspect-ratio: 21 / 9;
+    background: var(--slide);
+    border-radius: 36px;
+    padding: clamp(28px, 3.5vw, 56px) clamp(28px, 4vw, 64px);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  /* Контурные окружности-декор */
+  .orbits {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  .orbits i {
+    position: absolute;
+    border: 1.5px solid rgba(255, 255, 255, 0.07);
+    border-radius: 50%;
+  }
+
+  .orbit-line {
+    position: absolute;
+    right: 0;
+    top: 54%;
+    width: 44%;
+    height: 2px;
+    background: var(--accent);
+  }
+
+  .orbit-dot {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  .slide-num {
+    position: absolute;
+    bottom: clamp(20px, 2.5vw, 36px);
+    right: clamp(28px, 4vw, 64px);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    color: var(--faint);
+  }
+
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: clamp(10px, 0.9vw, 12px);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0 0 clamp(10px, 1.4vw, 20px);
+  }
+
+  .eyebrow::before {
+    content: "";
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    margin-right: 10px;
+    vertical-align: 2px;
+  }
+
+  .slide h2 {
+    font-size: clamp(24px, 2.6vw, 40px);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+    margin: 0 0 clamp(14px, 2vw, 28px);
+  }
+
+  .slide h2 em,
+  .cover h1 em {
+    font-style: normal;
+    color: var(--accent);
+  }
+
+  .slide .lede {
+    font-size: clamp(14px, 1.2vw, 18px);
+    color: var(--muted);
+    max-width: 58ch;
+    margin: 0;
+  }
+
+  /* ---------- 01 · Обложка ---------- */
+
+  .cover { justify-content: center; }
+
+  .cover h1 {
+    font-size: clamp(38px, 4.6vw, 72px);
+    font-weight: 400;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    text-wrap: balance;
+    margin: 0 0 clamp(14px, 1.8vw, 26px);
+    max-width: 14ch;
+  }
+
+  .cover .lede { max-width: 44ch; }
+
+  .cover-meta {
+    margin-top: clamp(20px, 3vw, 44px);
+    font-family: var(--font-mono);
+    font-size: clamp(10px, 0.9vw, 12px);
+    letter-spacing: 0.1em;
+    color: var(--faint);
+  }
+
+  /* ---------- Карточки ---------- */
+
+  .cards {
+    display: grid;
+    gap: clamp(10px, 1.2vw, 18px);
+    margin-top: auto;
+    padding-top: clamp(18px, 2.2vw, 32px);
+    margin-bottom: clamp(4px, 1vw, 16px);
+  }
+  .cards.c2 { grid-template-columns: repeat(2, 1fr); }
+  .cards.c3 { grid-template-columns: repeat(3, 1fr); }
+  .cards.c4 { grid-template-columns: repeat(4, 1fr); }
+
+  .card {
+    background: transparent;
+    border: 1px solid var(--line-soft);
+    border-radius: 16px;
+    padding: clamp(14px, 1.6vw, 24px);
+  }
+
+  .card h3 {
+    font-size: clamp(14px, 1.25vw, 18px);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    margin: 0 0 6px;
+  }
+
+  .card p {
+    font-size: clamp(12px, 1vw, 14.5px);
+    line-height: 1.45;
+    color: var(--muted);
+    margin: 0;
+  }
+
+  .card .mark {
+    font-family: var(--font-mono);
+    font-size: clamp(9px, 0.8vw, 11px);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    display: inline-block;
+    border: 1px solid var(--line-soft);
+    border-radius: 999px;
+    padding: 4px 10px;
+    margin-bottom: clamp(8px, 1vw, 14px);
+  }
+
+  /* ---------- 03 · Сравнение ---------- */
+
+  .compare {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: stretch;
+    gap: clamp(12px, 1.6vw, 24px);
+    margin-top: auto;
+    padding-top: clamp(18px, 2.2vw, 32px);
+    margin-bottom: clamp(4px, 1vw, 16px);
+  }
+
+  .compare-col {
+    background: transparent;
+    border: 1px solid var(--line-soft);
+    border-radius: 16px;
+    padding: clamp(14px, 1.8vw, 26px);
+  }
+
+  .compare-col.hot { border-color: rgba(255, 64, 44, 0.35); }
+
+  .compare-col .tag {
+    font-family: var(--font-mono);
+    font-size: clamp(10px, 0.85vw, 12px);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--faint);
+    display: block;
+    margin-bottom: clamp(8px, 1vw, 14px);
+  }
+  .compare-col.hot .tag { color: var(--accent); }
+
+  .compare-col b {
+    display: block;
+    font-size: clamp(17px, 1.7vw, 26px);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    margin-bottom: 6px;
+  }
+
+  .compare-col p {
+    font-size: clamp(12px, 1vw, 14.5px);
+    color: var(--muted);
+    margin: 0;
+  }
+
+  .compare-vs {
+    align-self: center;
+    font-family: var(--font-mono);
+    font-size: clamp(11px, 1vw, 14px);
+    color: var(--faint);
+  }
+
+  /* ---------- 05 · Цифра ---------- */
+
+  .split {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: clamp(24px, 4vw, 72px);
+    align-items: center;
+    margin-top: auto;
+    margin-bottom: auto;
+  }
+
+  .big-stat {
+    font-size: clamp(72px, 9vw, 150px);
+    font-weight: 400;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .big-stat small {
+    display: block;
+    font-size: clamp(13px, 1.1vw, 16px);
+    font-weight: 500;
+    letter-spacing: 0;
+    color: var(--muted);
+    margin-top: 10px;
+  }
+
+  .checks {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(8px, 1vw, 14px);
+  }
+
+  .checks li {
+    display: flex;
+    gap: 12px;
+    align-items: baseline;
+    font-size: clamp(13px, 1.15vw, 17px);
+    color: var(--muted);
+    max-width: 52ch;
+  }
+
+  .checks li::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex: none;
+    align-self: center;
+  }
+
+  .checks b { color: var(--text); font-weight: 500; }
+
+  /* ---------- 06 · Финал ---------- */
+
+  .final { justify-content: center; }
+
+  .price {
+    font-size: clamp(44px, 5.5vw, 96px);
+    font-weight: 400;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    margin: 0 0 clamp(12px, 1.6vw, 22px);
+  }
+
+  .price em {
+    font-style: normal;
+    color: var(--accent);
+  }
+
+  /* ---------- Мобильная раскладка ---------- */
+
+  @media (max-width: 900px) {
+    .sidebar { display: none; }
+    .deck { padding: 28px 16px 48px; }
+    .slide { aspect-ratio: auto; border-radius: 24px; padding: 24px 22px 30px; }
+    .cards.c2, .cards.c3, .cards.c4 { grid-template-columns: 1fr; margin-top: 8px; }
+    .compare { grid-template-columns: 1fr; margin-top: 8px; }
+    .compare-vs { justify-self: center; }
+    .split { grid-template-columns: 1fr; gap: 24px; margin-top: 8px; }
+    .slide-num { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar" aria-label="Слайды"></aside>
+<div class="deck">
+<div class="stage">
+<div class="track" id="track">
+
+  <!-- 01 · Обложка -->
+  <section class="slide cover">
+    <div class="orbits">
+      <i style="width: 30vw; height: 30vw; right: -6%; top: 50%; translate: 0 -50%;"></i>
+      <i style="width: 19vw; height: 19vw; right: 14%; top: 50%; translate: 0 -50%;"></i>
+      <i style="width: 8vw; height: 8vw; right: 4%; top: 20%;"></i>
+      <span class="orbit-line"></span>
+    </div>
+    <p class="eyebrow">Урок · Создание приложений</p>
+    <h1>Прототипирование <em>приложений</em></h1>
+    <p class="lede">Зачем нужен прототип, почему с него начинается любой продукт и сколько денег он экономит ещё до старта разработки.</p>
+    <p class="cover-meta">Сергей Краснов · июль 2026</p>
+    <span class="slide-num">01 / 08</span>
+  </section>
+
+  <!-- 02 · Без прототипа -->
+  <section class="slide">
+    <p class="eyebrow">Проблема</p>
+    <h2>Что будет, если работать <em>без прототипа</em></h2>
+    <p class="lede">Продукт впервые становится видимым только в конце разработки — и все ошибки вскрываются на самом дорогом этапе.</p>
+    <div class="cards c3">
+      <div class="card">
+        <span class="mark">01</span>
+        <h3>«Я думал, будет иначе»</h3>
+        <p>Клиент видит продукт впервые, когда всё уже свёрстано и запрограммировано. Ожидания и результат расходятся.</p>
+      </div>
+      <div class="card">
+        <span class="mark">02</span>
+        <h3>Переделки в коде</h3>
+        <p>Каждая правка тянет за собой дизайнера, разработчика и тестирование. Мелкое изменение превращается в задачу на неделю.</p>
+      </div>
+      <div class="card">
+        <span class="mark">03</span>
+        <h3>Сроки и бюджет ×2</h3>
+        <p>Объём работ растёт непредсказуемо: никто заранее не увидел весь продукт целиком, оценка была «на словах».</p>
+      </div>
+    </div>
+    <span class="slide-num">02 / 08</span>
+  </section>
+
+  <!-- 03 · Логика -->
+  <section class="slide">
+    <p class="eyebrow">Логика</p>
+    <h2>Ошибка в прототипе стоит часы. В готовом приложении — <em>недели</em></h2>
+    <div class="compare">
+      <div class="compare-col hot">
+        <span class="tag">В прототипе</span>
+        <b>Передвинуть экран — часы</b>
+        <p>Меняем макет, показываем, согласовываем. Ни строчки кода не переписано, бюджет не тронут.</p>
+      </div>
+      <span class="compare-vs">против</span>
+      <div class="compare-col">
+        <span class="tag">В готовом приложении</span>
+        <b>Та же правка — недели</b>
+        <p>Дизайн, код, тесты, релиз в сторы. Чем позже найдена ошибка, тем дороже она обходится.</p>
+      </div>
+    </div>
+    <span class="slide-num">03 / 08</span>
+  </section>
+
+  <!-- 04 · Что даёт -->
+  <section class="slide">
+    <p class="eyebrow">Польза</p>
+    <h2>Что даёт прототип</h2>
+    <div class="cards c4">
+      <div class="card">
+        <span class="mark">01</span>
+        <h3>Продукт можно потрогать</h3>
+        <p>Экраны и переходы видны до старта разработки — обсуждаем реальную картинку, а не описание.</p>
+      </div>
+      <div class="card">
+        <span class="mark">02</span>
+        <h3>Все смотрят на одно</h3>
+        <p>Клиент, дизайнер и разработчик согласовывают один и тот же макет. Спорить не о чем.</p>
+      </div>
+      <div class="card">
+        <span class="mark">03</span>
+        <h3>Сценарии проверены</h3>
+        <p>Пользовательские пути прокликиваются заранее — тупики и лишние шаги находятся до кода.</p>
+      </div>
+      <div class="card">
+        <span class="mark">04</span>
+        <h3>Точная оценка</h3>
+        <p>Разработчик оценивает сроки и бюджет по экранам, а не по словам — оценка перестаёт «плыть».</p>
+      </div>
+    </div>
+    <span class="slide-num">04 / 08</span>
+  </section>
+
+  <!-- 05 · Форматы -->
+  <section class="slide">
+    <p class="eyebrow">Форматы</p>
+    <h2>Прототип бывает <em>статичный</em> и <em>анимированный</em></h2>
+    <p class="lede">Выбор зависит от задачи: согласовать структуру продукта или показать, как он будет ощущаться в руках.</p>
+    <div class="cards c2">
+      <div class="card">
+        <span class="mark">Статичный</span>
+        <h3>Экраны и переходы</h3>
+        <p>Кликабельные макеты: нажали кнопку — открылся нужный экран. Собирается быстро, его достаточно, чтобы согласовать структуру и оценить объём разработки.</p>
+      </div>
+      <div class="card">
+        <span class="mark">Анимированный</span>
+        <h3>Ощущение готового приложения</h3>
+        <p>Живые переходы, скролл и микроанимации. Такой прототип показывают клиенту и инвесторам — он выглядит и ведёт себя как настоящий продукт.</p>
+      </div>
+    </div>
+    <span class="slide-num">05 / 08</span>
+  </section>
+
+  <!-- 06 · Охват -->
+  <section class="slide">
+    <p class="eyebrow">Охват</p>
+    <h2>Прототипировать нужно <em>всё</em> — и мобильную, и десктопную версию</h2>
+    <p class="lede">Одна и та же функция на телефоне и на большом экране живёт по-разному. Если прототипировать только одну версию, вторая станет сюрпризом в разработке.</p>
+    <div class="cards c2">
+      <div class="card">
+        <span class="mark">Мобильная версия</span>
+        <h3>Основные сценарии на телефоне</h3>
+        <p>Как пользователь держит продукт в руке: навигация, жесты, компактные экраны и то, что помещается на первый экран.</p>
+      </div>
+      <div class="card">
+        <span class="mark">Десктопная версия</span>
+        <h3>Широкие экраны и кабинеты</h3>
+        <p>Веб-версия, личный кабинет, админ-панель: другие раскладки, таблицы и сценарии, которых на телефоне просто нет.</p>
+      </div>
+    </div>
+    <span class="slide-num">06 / 08</span>
+  </section>
+
+  <!-- 07 · Объём -->
+  <section class="slide">
+    <p class="eyebrow">Объём</p>
+    <h2>Прототип показывает продукт <em>целиком</em></h2>
+    <div class="split">
+      <div class="big-stat">90%<small>объёма приложения видно уже на прототипе</small></div>
+      <ul class="checks">
+        <li><span><b>Сколько экранов и состояний</b> — реальный размер продукта, а не «примерно десять экранов».</span></li>
+        <li><span><b>Какие API понадобятся</b> — платежи, карты, авторизация, push-уведомления.</span></li>
+        <li><span><b>Какие инструменты подключать</b> — CRM, аналитика, админ-панель, интеграции.</span></li>
+        <li><span><b>Где нужен бэкенд</b> — что считается на сервере, а что живёт на устройстве.</span></li>
+      </ul>
+    </div>
+    <span class="slide-num">07 / 08</span>
+  </section>
+
+  <!-- 08 · Финал -->
+  <section class="slide final">
+    <div class="orbits">
+      <i style="width: 26vw; height: 26vw; right: 10%; bottom: 0; translate: 50% 50%;"></i>
+      <i style="width: 15vw; height: 15vw; right: 10%; bottom: 0; translate: 50% 50%;"></i>
+      <span class="orbit-dot" style="right: calc(10% + 9.2vw); bottom: 9.2vw; translate: 50% 50%;"></span>
+    </div>
+    <p class="eyebrow">Стоимость</p>
+    <p class="price">Прототип —<br><em>от 100 000 ₽</em></p>
+    <p class="lede">Это меньше, чем стоит одна серьёзная переделка в готовом приложении. Прототип — самый дешёвый способ ошибиться и исправиться.</p>
+    <span class="slide-num">08 / 08</span>
+  </section>
+
+</div>
+</div>
+
+<div class="controls">
+  <button class="nav-btn" id="prev" aria-label="Предыдущий слайд">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+  </button>
+  <div class="dots" id="dots"></div>
+  <button class="nav-btn" id="next" aria-label="Следующий слайд">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+  </button>
+</div>
+</div>
+</div>
+
+<script>
+  const track = document.getElementById('track');
+  const slides = track.querySelectorAll('.slide');
+  const prev = document.getElementById('prev');
+  const next = document.getElementById('next');
+  const dotsBox = document.getElementById('dots');
+  const sidebar = document.getElementById('sidebar');
+  let current = 0;
+
+  slides.forEach((s, n) => {
+    const t = document.createElement('div');
+    t.className = 'thumb';
+    t.setAttribute('role', 'button');
+    t.setAttribute('tabindex', '0');
+    t.setAttribute('aria-label', 'Слайд ' + (n + 1));
+    const inner = document.createElement('div');
+    inner.className = 'thumb-inner';
+    inner.appendChild(s.cloneNode(true));
+    t.appendChild(inner);
+    t.addEventListener('click', () => go(n));
+    t.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(n); }
+    });
+    sidebar.appendChild(t);
+  });
+  const thumbs = sidebar.querySelectorAll('.thumb');
+
+  function fitThumbs() {
+    const slideW = slides[0].getBoundingClientRect().width;
+    if (!slideW) return;
+    thumbs.forEach((t) => {
+      const inner = t.querySelector('.thumb-inner');
+      inner.style.width = slideW + 'px';
+      inner.style.transform = 'scale(' + t.clientWidth / slideW + ')';
+    });
+  }
+  window.addEventListener('resize', fitThumbs);
+  fitThumbs();
+
+  slides.forEach((_, n) => {
+    const d = document.createElement('button');
+    d.className = 'dot';
+    d.setAttribute('aria-label', 'Слайд ' + (n + 1));
+    d.addEventListener('click', () => go(n));
+    dotsBox.appendChild(d);
+  });
+  const dots = dotsBox.querySelectorAll('.dot');
+
+  function go(n) {
+    current = Math.max(0, Math.min(slides.length - 1, n));
+    track.style.transform = 'translateX(calc(' + -current + ' * (100% + 36px)))';
+    prev.disabled = current === 0;
+    next.disabled = current === slides.length - 1;
+    dots.forEach((d, k) => d.classList.toggle('on', k === current));
+    thumbs.forEach((t, k) => t.classList.toggle('on', k === current));
+    slides.forEach((s, k) => s.classList.toggle('animate', k === current));
+    if (thumbs[current]) thumbs[current].scrollIntoView({ block: 'nearest' });
+  }
+
+  prev.addEventListener('click', () => go(current - 1));
+  next.addEventListener('click', () => go(current + 1));
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') go(current - 1);
+    if (e.key === 'ArrowRight') go(current + 1);
+  });
+
+  let startX = null;
+  track.addEventListener('pointerdown', (e) => { startX = e.clientX; });
+  track.addEventListener('pointerup', (e) => {
+    if (startX === null) return;
+    const dx = e.clientX - startX;
+    if (dx < -40) go(current + 1);
+    if (dx > 40) go(current - 1);
+    startX = null;
+  });
+
+  go(0);
+</script>
+</body>
+</html>
