@@ -37,11 +37,15 @@
   .app { display: flex; min-height: 100vh; }
 
   .deck {
-    max-width: 1360px;
+    /* Слайд тянется на всю ширину, но не вылезает за высоту экрана (21:9) */
+    max-width: calc((100dvh - 170px) * 21 / 9);
     margin: 0 auto;
     padding: 48px 32px 56px;
     min-width: 0;
     flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
   }
 
   /* ---------- Сайдбар с превью ---------- */
@@ -90,11 +94,13 @@
   .thumb-inner {
     transform-origin: 0 0;
     pointer-events: none;
+    container-type: inline-size;
   }
 
-  .thumb-inner .slide { border-radius: 36px; }
-
-  .stage { overflow: hidden; }
+  .stage {
+    overflow: hidden;
+    container-type: inline-size;
+  }
 
   .track {
     display: flex;
@@ -205,8 +211,8 @@
     isolation: isolate;
     aspect-ratio: 21 / 9;
     background: var(--slide);
-    border-radius: 36px;
-    padding: clamp(28px, 3.5vw, 56px) clamp(28px, 4vw, 64px);
+    border-radius: 2.25cqw;
+    padding: max(28px, 3.5cqw) max(28px, 4cqw);
     display: flex;
     flex-direction: column;
     overflow: hidden;
@@ -237,48 +243,48 @@
 
   .orbit-dot {
     position: absolute;
-    width: 10px;
-    height: 10px;
+    width: max(8px, 0.625cqw);
+    height: max(8px, 0.625cqw);
     border-radius: 50%;
     background: var(--accent);
   }
 
   .slide-num {
     position: absolute;
-    bottom: clamp(20px, 2.5vw, 36px);
-    right: clamp(28px, 4vw, 64px);
+    bottom: max(20px, 2.25cqw);
+    right: max(28px, 4cqw);
     font-family: var(--font-mono);
-    font-size: 12px;
+    font-size: max(10px, 0.75cqw);
     letter-spacing: 0.1em;
     color: var(--faint);
   }
 
   .eyebrow {
     font-family: var(--font-mono);
-    font-size: clamp(10px, 0.9vw, 12px);
+    font-size: max(10px, 0.75cqw);
     letter-spacing: 0.16em;
     text-transform: uppercase;
     color: var(--muted);
-    margin: 0 0 clamp(10px, 1.4vw, 20px);
+    margin: 0 0 max(10px, 1.25cqw);
   }
 
   .eyebrow::before {
     content: "";
     display: inline-block;
-    width: 6px;
-    height: 6px;
+    width: max(5px, 0.375cqw);
+    height: max(5px, 0.375cqw);
     border-radius: 50%;
     background: var(--accent);
-    margin-right: 10px;
+    margin-right: max(8px, 0.625cqw);
     vertical-align: 2px;
   }
 
   .slide h2 {
-    font-size: clamp(24px, 2.6vw, 40px);
+    font-size: max(24px, 2.5cqw);
     font-weight: 400;
     letter-spacing: -0.02em;
     text-wrap: balance;
-    margin: 0 0 clamp(14px, 2vw, 28px);
+    margin: 0 0 max(14px, 1.75cqw);
   }
 
   .slide h2 em,
@@ -288,7 +294,7 @@
   }
 
   .slide .lede {
-    font-size: clamp(14px, 1.2vw, 18px);
+    font-size: max(14px, 1.125cqw);
     color: var(--muted);
     max-width: 58ch;
     margin: 0;
@@ -299,21 +305,21 @@
   .cover { justify-content: center; }
 
   .cover h1 {
-    font-size: clamp(38px, 4.6vw, 72px);
+    font-size: max(34px, 4.5cqw);
     font-weight: 400;
     letter-spacing: -0.03em;
     line-height: 1.05;
     text-wrap: balance;
-    margin: 0 0 clamp(14px, 1.8vw, 26px);
+    margin: 0 0 max(14px, 1.625cqw);
     max-width: 14ch;
   }
 
   .cover .lede { max-width: 44ch; }
 
   .cover-meta {
-    margin-top: clamp(20px, 3vw, 44px);
+    margin-top: max(20px, 2.75cqw);
     font-family: var(--font-mono);
-    font-size: clamp(10px, 0.9vw, 12px);
+    font-size: max(10px, 0.75cqw);
     letter-spacing: 0.1em;
     color: var(--faint);
   }
@@ -322,10 +328,10 @@
 
   .cards {
     display: grid;
-    gap: clamp(10px, 1.2vw, 18px);
+    gap: max(10px, 1.125cqw);
     margin-top: auto;
-    padding-top: clamp(18px, 2.2vw, 32px);
-    margin-bottom: clamp(4px, 1vw, 16px);
+    padding-top: max(18px, 2cqw);
+    margin-bottom: max(4px, 1cqw);
   }
   .cards.c2 { grid-template-columns: repeat(2, 1fr); }
   .cards.c3 { grid-template-columns: repeat(3, 1fr); }
@@ -334,19 +340,19 @@
   .card {
     background: transparent;
     border: 1px solid var(--line-soft);
-    border-radius: 16px;
-    padding: clamp(14px, 1.6vw, 24px);
+    border-radius: max(12px, 1cqw);
+    padding: max(14px, 1.5cqw);
   }
 
   .card h3 {
-    font-size: clamp(14px, 1.25vw, 18px);
+    font-size: max(14px, 1.125cqw);
     font-weight: 500;
     letter-spacing: -0.01em;
-    margin: 0 0 6px;
+    margin: 0 0 max(5px, 0.375cqw);
   }
 
   .card p {
-    font-size: clamp(12px, 1vw, 14.5px);
+    font-size: max(12px, 0.9cqw);
     line-height: 1.45;
     color: var(--muted);
     margin: 0;
@@ -354,15 +360,15 @@
 
   .card .mark {
     font-family: var(--font-mono);
-    font-size: clamp(9px, 0.8vw, 11px);
+    font-size: max(9px, 0.7cqw);
     letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--accent);
     display: inline-block;
     border: 1px solid var(--line-soft);
     border-radius: 999px;
-    padding: 4px 10px;
-    margin-bottom: clamp(8px, 1vw, 14px);
+    padding: max(3px, 0.25cqw) max(8px, 0.625cqw);
+    margin-bottom: max(8px, 0.875cqw);
   }
 
   /* ---------- 03 · Сравнение ---------- */
@@ -371,42 +377,42 @@
     display: grid;
     grid-template-columns: 1fr auto 1fr;
     align-items: stretch;
-    gap: clamp(12px, 1.6vw, 24px);
+    gap: max(12px, 1.5cqw);
     margin-top: auto;
-    padding-top: clamp(18px, 2.2vw, 32px);
-    margin-bottom: clamp(4px, 1vw, 16px);
+    padding-top: max(18px, 2cqw);
+    margin-bottom: max(4px, 1cqw);
   }
 
   .compare-col {
     background: transparent;
     border: 1px solid var(--line-soft);
-    border-radius: 16px;
-    padding: clamp(14px, 1.8vw, 26px);
+    border-radius: max(12px, 1cqw);
+    padding: max(14px, 1.625cqw);
   }
 
   .compare-col.hot { border-color: rgba(255, 64, 44, 0.35); }
 
   .compare-col .tag {
     font-family: var(--font-mono);
-    font-size: clamp(10px, 0.85vw, 12px);
+    font-size: max(10px, 0.75cqw);
     letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--faint);
     display: block;
-    margin-bottom: clamp(8px, 1vw, 14px);
+    margin-bottom: max(8px, 0.875cqw);
   }
   .compare-col.hot .tag { color: var(--accent); }
 
   .compare-col b {
     display: block;
-    font-size: clamp(17px, 1.7vw, 26px);
+    font-size: max(17px, 1.625cqw);
     font-weight: 500;
     letter-spacing: -0.02em;
-    margin-bottom: 6px;
+    margin-bottom: max(5px, 0.375cqw);
   }
 
   .compare-col p {
-    font-size: clamp(12px, 1vw, 14.5px);
+    font-size: max(12px, 0.9cqw);
     color: var(--muted);
     margin: 0;
   }
@@ -414,7 +420,7 @@
   .compare-vs {
     align-self: center;
     font-family: var(--font-mono);
-    font-size: clamp(11px, 1vw, 14px);
+    font-size: max(11px, 0.875cqw);
     color: var(--faint);
   }
 
@@ -423,14 +429,14 @@
   .split {
     display: grid;
     grid-template-columns: auto 1fr;
-    gap: clamp(24px, 4vw, 72px);
+    gap: max(24px, 4.5cqw);
     align-items: center;
     margin-top: auto;
     margin-bottom: auto;
   }
 
   .big-stat {
-    font-size: clamp(72px, 9vw, 150px);
+    font-size: max(60px, 9.375cqw);
     font-weight: 400;
     letter-spacing: -0.04em;
     line-height: 1;
@@ -440,11 +446,11 @@
 
   .big-stat small {
     display: block;
-    font-size: clamp(13px, 1.1vw, 16px);
+    font-size: max(13px, 1cqw);
     font-weight: 500;
     letter-spacing: 0;
     color: var(--muted);
-    margin-top: 10px;
+    margin-top: max(8px, 0.625cqw);
   }
 
   .checks {
@@ -453,22 +459,22 @@
     padding: 0;
     display: flex;
     flex-direction: column;
-    gap: clamp(8px, 1vw, 14px);
+    gap: max(8px, 0.875cqw);
   }
 
   .checks li {
     display: flex;
-    gap: 12px;
+    gap: max(10px, 0.75cqw);
     align-items: baseline;
-    font-size: clamp(13px, 1.15vw, 17px);
+    font-size: max(13px, 1.0625cqw);
     color: var(--muted);
     max-width: 52ch;
   }
 
   .checks li::before {
     content: "";
-    width: 6px;
-    height: 6px;
+    width: max(5px, 0.375cqw);
+    height: max(5px, 0.375cqw);
     border-radius: 50%;
     background: var(--accent);
     flex: none;
@@ -482,11 +488,11 @@
   .final { justify-content: center; }
 
   .price {
-    font-size: clamp(44px, 5.5vw, 96px);
+    font-size: max(40px, 6cqw);
     font-weight: 400;
     letter-spacing: -0.03em;
     line-height: 1.05;
-    margin: 0 0 clamp(12px, 1.6vw, 22px);
+    margin: 0 0 max(12px, 1.375cqw);
   }
 
   .price em {
@@ -518,9 +524,9 @@
   <!-- 01 · Обложка -->
   <section class="slide cover">
     <div class="orbits">
-      <i style="width: 30vw; height: 30vw; right: -6%; top: 50%; translate: 0 -50%;"></i>
-      <i style="width: 19vw; height: 19vw; right: 14%; top: 50%; translate: 0 -50%;"></i>
-      <i style="width: 8vw; height: 8vw; right: 4%; top: 20%;"></i>
+      <i style="width: 30cqw; height: 30cqw; right: -6%; top: 50%; translate: 0 -50%;"></i>
+      <i style="width: 19cqw; height: 19cqw; right: 14%; top: 50%; translate: 0 -50%;"></i>
+      <i style="width: 8cqw; height: 8cqw; right: 4%; top: 20%;"></i>
       <span class="orbit-line"></span>
     </div>
     <p class="eyebrow">Урок · Создание приложений</p>
@@ -663,9 +669,9 @@
   <!-- 08 · Финал -->
   <section class="slide final">
     <div class="orbits">
-      <i style="width: 26vw; height: 26vw; right: 10%; bottom: 0; translate: 50% 50%;"></i>
-      <i style="width: 15vw; height: 15vw; right: 10%; bottom: 0; translate: 50% 50%;"></i>
-      <span class="orbit-dot" style="right: calc(10% + 9.2vw); bottom: 9.2vw; translate: 50% 50%;"></span>
+      <i style="width: 26cqw; height: 26cqw; right: 10%; bottom: 0; translate: 50% 50%;"></i>
+      <i style="width: 15cqw; height: 15cqw; right: 10%; bottom: 0; translate: 50% 50%;"></i>
+      <span class="orbit-dot" style="right: calc(10% + 9.2cqw); bottom: 9.2cqw; translate: 50% 50%;"></span>
     </div>
     <p class="eyebrow">Стоимость</p>
     <p class="price">Прототип —<br><em>от 100 000 ₽</em></p>
